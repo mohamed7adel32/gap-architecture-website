@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GAP Architecture | تصميم داخلي وتشطيب وإشراف</title>
+<meta name="title-en" content="GAP Architecture | Interior Design, Finishing & Supervision">
+<meta name="description" content="جولة في شقة من تصميم وتنفيذ GAP Architecture: تصميم داخلي، تشطيب، وإشراف هندسي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600&family=Rubik:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=9">
+<style>
+/* Home = one continuous walk through a finished apartment.
+   A tall scroll track drives a sticky full-screen stage: each room's photo fades in over the last
+   and slowly pushes in, so scrolling feels like a camera moving through the home. */
+.tour{--chapters:8;position:relative;height:calc(var(--chapters) * 100svh);background:#000;padding:0}
+/* .tour .stage beats the shared .stage card style in style.css (padding, grid) */
+.tour .stage{position:sticky;top:0;height:100svh;overflow:hidden;padding:0;display:block;background:#000}
+.layer{position:absolute;inset:0;opacity:0;will-change:opacity,transform;backface-visibility:hidden}
+.chap{will-change:opacity,transform}
+.layer:first-child{opacity:1}
+.layer img{width:100%;height:100%;object-fit:cover}
+.layer.missing{background:linear-gradient(135deg,#111,#1C1C1C 55%,#0A0A0A)}
+.layer.missing::after{content:attr(data-file);position:absolute;inset:auto 0 70px 0;text-align:center;font:12px/1 "Rubik",sans-serif;color:rgba(255,255,255,.4)}
+.shade{position:absolute;inset:0;z-index:15;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.55) 100%)}
+
+.chap{position:absolute;z-index:20;display:grid;gap:14px;max-width:min(600px,88vw);opacity:0;color:#fff;pointer-events:none;
+  padding-inline:max(28px,env(safe-area-inset-left,0px));text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.chap.top{top:calc(110px + env(safe-area-inset-top,0px))}
+.chap.bottom{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.chap.middle{top:50%;margin-top:-90px}
+.chap.start{inset-inline-start:0}
+.chap.end{inset-inline-end:0;text-align:end;justify-items:end}
+.chap.center{inset-inline:0;margin-inline:auto;text-align:center;justify-items:center;top:50%}
+.chap .tag,.chap .sub,.hud{font:400 11.5px/1.7 "Rubik",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.chap .tag{opacity:.85}
+.chap h2{font-family:"Reem Kufi",sans-serif;font-weight:400;font-size:clamp(46px,8vw,112px);line-height:1.08;letter-spacing:-.01em}
+html[lang="en"] .chap h2{font-family:"Reem Kufi",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.02em;line-height:.92}
+.chap .sub{max-width:34ch;opacity:.9}
+.chap.intro{text-shadow:0 2px 40px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.4)}
+.chap.intro::before{content:"";position:absolute;inset:-90px -200px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.82),rgba(0,0,0,.5) 55%,transparent)}
+.chap.intro h2{line-height:1}
+.chap.intro .gap-logo{height:clamp(64px,10vw,140px);width:auto;color:#fff;filter:drop-shadow(0 4px 30px rgba(0,0,0,.6))}
+
+/* Opening: black screen, the GAP logo draws itself line by line, fills white, then fades into the tour */
+.opening{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-items:center;align-content:center;gap:26px;transition:opacity .9s ease,visibility .9s}
+.opening.done{opacity:0;visibility:hidden}
+.opening svg{width:min(62vw,560px);height:auto;overflow:visible;color:#fff}
+.opening path{fill:rgba(255,255,255,0);stroke:#fff;stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1;
+  animation:gapDraw 1.7s cubic-bezier(.65,0,.35,1) .2s forwards,gapFill .7s ease 1.7s forwards}
+.opening path+path{animation-delay:.45s,1.85s}
+.opening .tagline{color:rgba(255,255,255,.7);font:400 13px/1 "Rubik",sans-serif;letter-spacing:.3em;opacity:0;animation:gapFade .8s ease 2.2s forwards}
+html[lang="ar"] .opening .tagline{font:400 15px/1 "Rubik",sans-serif;letter-spacing:0}
+@keyframes gapDraw{to{stroke-dashoffset:0}}
+@keyframes gapFill{to{fill:#fff;stroke-width:0}}
+@keyframes gapFade{to{opacity:1}}
+html.intro-lock,html.intro-lock body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.opening path{animation:none;fill:#fff;stroke-width:0}.opening .tagline{animation:none;opacity:1}}
+
+.hud{position:absolute;z-index:21;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;gap:16px;color:rgba(255,255,255,.78);
+  padding:0 max(28px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(28px,env(safe-area-inset-left,0px))}
+.bar-track{position:absolute;z-index:21;inset:auto 0 0 0;height:2px;background:rgba(255,255,255,.12)}
+.bar-fill{height:100%;width:0;background:var(--warm)}
+.hint{display:inline-flex;align-items:center;gap:10px}
+.hint i{width:1px;height:26px;background:rgba(255,255,255,.6);display:block;animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (prefers-reduced-motion:reduce){.hint i{animation:none}}
+
+/* Arabic has no mono face and must never be letter-spaced (it breaks the joined letters) */
+html[lang="ar"] .chap .tag,html[lang="ar"] .chap .sub,html[lang="ar"] .hud{font-family:"Rubik",sans-serif;font-size:14px;letter-spacing:0}
+html[lang="ar"] .chap .sub{font-size:16px}
+
+/* Header on this page: thin mono type in English, transparent over the tour */
+html[lang="en"] .page-home .site-header .nav a,html[lang="en"] .page-home .site-header .lang,html[lang="en"] .page-home .site-header .head-actions .btn{font-family:"Rubik",sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+.closing{background:var(--bg);padding-block:120px;text-align:center}
+.closing .wrap{display:grid;gap:22px;justify-items:center}
+.closing h2{font-family:"Reem Kufi",sans-serif;font-weight:400;font-size:clamp(38px,6vw,76px);line-height:1.15;max-width:18ch}
+html[lang="en"] .closing h2{font-family:"Reem Kufi",sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
+.closing .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:10px}
+html[lang="ar"] .closing .links a{font:400 14px/1 "Rubik",sans-serif;letter-spacing:0}
+.closing .links a{font:400 12px/1 "Rubik",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.closing .links a:hover{color:var(--warm);border-color:var(--warm)}
+@media (max-width:600px){.chap.middle{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin-top:0}}
+</style>
+<script src="assets/site.js?v=9" defer></script>
+</head>
+<body class="page-home">
+<div class="opening" id="intro" aria-hidden="true"><span class="tagline" data-en="DESIGN · EXECUTION · SUPERVISION">تصميم · تنفيذ · إشراف</span></div>
+<script>document.documentElement.classList.add("intro-lock")</script>
+
+<section class="tour" id="tour" aria-label="جولة في شقة من تنفيذ GAP">
+  <div class="stage" id="stage">
+    <div class="shade"></div>
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    <div class="hud">
+      <span class="hint" id="hint"><i></i><span data-en="Scroll to enter">انزل عشان تدخل</span></span>
+      <span id="counter">00 / 07</span>
+    </div>
+  </div>
+</section>
+
+<section class="latest" id="latest">
+  <div class="wrap">
+    <div class="project-head">
+      <span class="eyebrow" data-en="Latest project">أحدث مشروع</span>
+      <h2 data-en="Another full apartment, just handed over.">شقة كاملة تانية، لسه متسلّمة</h2>
+      <p class="lede" data-en="A travertine living room, a terracotta dining room, the kitchen, the bedrooms and the bathrooms: every room designed and finished by GAP.">معيشة بحيطة ترافرتين، وسفرة على حيطة طوبي، والمطبخ، وغرف النوم، والحمامات: كل أوضة صمّمناها ونفّذناها.</p>
+    </div>
+    <div class="gallery three tall" data-no-zoom>
+      <a class="proj" href="projects.html#apartment-2"><div class="ph" data-img="images/projects/apt2/02.jpg" data-label="المعيشة"></div><div class="cap"><h3 data-en="Living room">المعيشة</h3></div></a>
+      <a class="proj" href="projects.html#apartment-2"><div class="ph" data-img="images/projects/apt2/06.jpg" data-label="السفرة والريسبشن"></div><div class="cap"><h3 data-en="Dining and reception">السفرة والريسبشن</h3></div></a>
+      <a class="proj" href="projects.html#apartment-2"><div class="ph" data-img="images/projects/apt2/09.jpg" data-label="المطبخ"></div><div class="cap"><h3 data-en="Kitchen">المطبخ</h3></div></a>
+      <a class="proj" href="projects.html#apartment-2"><div class="ph" data-img="images/projects/apt2/12.jpg" data-label="غرفة النوم الرئيسية"></div><div class="cap"><h3 data-en="Primary bedroom">غرفة النوم الرئيسية</h3></div></a>
+      <a class="proj" href="projects.html#apartment-2"><div class="ph" data-img="images/projects/apt2/14.jpg" data-label="غرفة الأطفال"></div><div class="cap"><h3 data-en="Children&#39;s room">غرفة الأطفال</h3></div></a>
+      <a class="proj" href="projects.html#apartment-2"><div class="ph" data-img="images/projects/apt2/18.jpg" data-label="الحمام"></div><div class="cap"><h3 data-en="Bathroom">الحمام</h3></div></a>
+    </div>
+    <div class="more"><a class="btn btn-ghost" href="projects.html#apartment-2" data-en="See the whole apartment">شوف الشقة كلها</a></div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <span class="eyebrow" data-en="Design · Execution · Supervision">تصميم · تنفيذ · إشراف</span>
+    <h2 data-en="Your home could be the next tour.">بيتك ممكن يبقى الجولة الجاية</h2>
+    <p class="lede" data-en="One team from the first site visit to the keys: the design, the finishing, and an engineer on site checking every stage.">فريق واحد من أول معاينة لحد المفتاح: التصميم، والتشطيب، ومهندس في الموقع بيراجع كل مرحلة.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn btn-primary" href="contact.html" data-en="Book a free consultation">احجز استشارة مجانية</a>
+      <a class="btn btn-ghost" href="projects.html" data-en="See more projects">شوف مشاريع تانية</a>
+    </div>
+    <nav class="links" aria-label="الصفحات">
+      <a href="services.html" data-en="Services">خدماتنا</a>
+      <a href="projects.html" data-en="Projects">مشاريعنا</a>
+      <a href="about.html" data-en="About">من نحن</a>
+    </nav>
+  </div>
+</section>
+
+<script>
+/* Tour chapters. To change a room: put its photo in images/tour/ with the same file name, or edit the words here.
+   pos: where the words sit — top / middle / bottom + start / end (start = right in Arabic, left in English), or "center". */
+const CHAPTERS = [
+  { img:"images/tour/00.jpg", pos:"center intro", tag:"GAP Architecture — تصميم داخلي", tagEn:"GAP Architecture — Interior design",
+    title:"GAP", titleEn:"GAP", logo:true,
+    sub:"", subEn:"" },
+  { img:"images/tour/01.jpg", pos:"top start", tag:"01 / المدخل", tagEn:"01 / Entrance",
+    title:"المدخل", titleEn:"The entrance", sub:"أول ثانية بتحكم على البيت كله.", subEn:"The first second decides the whole home." },
+  { img:"images/tour/02.jpg", pos:"top end", tag:"02 / الريسبشن", tagEn:"02 / Reception",
+    title:"الريسبشن", titleEn:"The reception", sub:"المكان اللي اليوم بيتجمّع فيه.", subEn:"Where the day gathers." },
+  { img:"images/tour/03.jpg", pos:"top start", tag:"03 / السفرة", tagEn:"03 / Dining",
+    title:"السفرة", titleEn:"The dining room", sub:"ترابيزة طويلة، وسهرة أطول.", subEn:"Made for long tables, longer evenings." },
+  { img:"images/tour/04.jpg", pos:"top end", tag:"04 / المعيشة", tagEn:"04 / Living",
+    title:"مساحة المعيشة", titleEn:"The living room", sub:"ركن هادي للعيلة آخر اليوم.", subEn:"A quiet corner for the family at the end of the day." },
+  { img:"images/tour/05.jpg", pos:"top start", tag:"05 / الماستر", tagEn:"05 / Primary suite",
+    title:"غرفة النوم الرئيسية", titleEn:"Primary suite", sub:"إضاءة دافية، ونسب محسوبة.", subEn:"Warm light, measured proportions." },
+  { img:"images/tour/06.jpg", pos:"bottom end", tag:"06 / الحمام", tagEn:"06 / Bath",
+    title:"الحمام", titleEn:"The bath", sub:"اتعزل، واتختبر، وبعدين اتشطب.", subEn:"Waterproofed, tested, then finished." },
+  { img:"images/tour/07.jpg", pos:"middle start", tag:"07 / التفاصيل", tagEn:"07 / Details",
+    title:"التفاصيل", titleEn:"The details", sub:"الفخامة مش إنك تزوّد. الفخامة إنك تختار الصح.", subEn:"Luxury isn't adding more. It's choosing right." }
+];
+
+document.addEventListener("DOMContentLoaded", function buildTour(){
+  const tour = document.getElementById("tour"), stage = document.getElementById("stage");
+  const shade = stage.querySelector(".shade");
+  const N = CHAPTERS.length;
+  tour.style.setProperty("--chapters", N);
+  const pad = n => String(n).padStart(2, "0");
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const layers = [], chaps = [];
+
+  CHAPTERS.forEach((c, i) => {
+    const layer = document.createElement("div");
+    layer.className = "layer";
+    layer.style.zIndex = i + 1;
+    layer.dataset.file = c.img;
+    const img = new Image();
+    img.alt = c.titleEn;
+    img.decoding = "async";
+    img.onerror = () => { img.remove(); layer.classList.add("missing"); };
+    img.src = c.img;
+    layer.appendChild(img);
+    stage.insertBefore(layer, shade);
+    layers.push(layer);
+
+    const ch = document.createElement("div");
+    ch.className = "chap " + c.pos;
+    ch.innerHTML =
+      `<span class="tag" data-en="${esc(c.tagEn)}">${esc(c.tag)}</span>` +
+      (c.logo ? `<h2 aria-label="GAP Architecture">${window.GAP_LOGO}</h2>` : `<h2 data-en="${esc(c.titleEn)}">${esc(c.title)}</h2>`) +
+      (c.sub ? `<span class="sub" data-en="${esc(c.subEn)}">${esc(c.sub)}</span>` : "");
+    stage.appendChild(ch);
+    chaps.push(ch);
+  });
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const fill = document.getElementById("barFill"), counter = document.getElementById("counter"), hint = document.getElementById("hint");
+  const FADE = 0.45;
+  const ease = t => t * t * (3 - 2 * t);          // smoothstep: soft start and soft landing for every fade
+  const target = () => clamp(-tour.getBoundingClientRect().top / (tour.offsetHeight - innerHeight));
+  let cur = target(), running = false;
+
+  function render(prog){
+    const p = prog * (N - 1);
+    layers.forEach((l, k) => {
+      const d = p - k;
+      const o = k === 0 ? 1 : ease(clamp((d + FADE) / FADE));
+      l.style.opacity = o;
+      l.style.visibility = (o === 0 || d > 1.05) ? "hidden" : "visible";
+      if (!reduce) l.style.transform = `scale(${1 + 0.12 * clamp((d + FADE) / (1 + FADE))})`;
+    });
+    chaps.forEach((c, k) => {
+      const t = p - k;
+      const o = ease(Math.min(clamp((t + 0.28) / 0.28), k === N - 1 ? 1 : clamp((0.66 - t) / 0.26)));
+      c.style.opacity = o;
+      c.style.visibility = o === 0 ? "hidden" : "visible";
+      const base = c.classList.contains("center") ? "translateY(-50%) " : "";
+      c.style.transform = reduce ? base : `${base}translate3d(0,${(1 - o) * (t < 0 ? 28 : -28)}px,0)`;
+    });
+    fill.style.width = (prog * 100) + "%";
+    counter.textContent = pad(Math.round(p)) + " / " + pad(N - 1);
+    hint.style.opacity = clamp(1 - p * 3);
+  }
+  // The picture follows the scroll with a little glide instead of jumping with every wheel step.
+  function tick(){
+    const goal = target();
+    cur += (goal - cur) * (reduce ? 1 : 0.09);
+    if (Math.abs(goal - cur) < 0.0002) cur = goal;
+    render(cur);
+    running = cur !== goal;
+    if (running) requestAnimationFrame(tick);
+  }
+  const onScroll = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  render(cur);
+});
+
+/* Opening logo animation: plays once per visit; any click, key or scroll skips it */
+document.addEventListener("DOMContentLoaded", () => {
+  const intro = document.getElementById("intro");
+  const root = document.documentElement;
+  const finish = () => {
+    if (intro.classList.contains("done")) return;
+    intro.classList.add("done");
+    root.classList.remove("intro-lock");
+    try { sessionStorage.setItem("gap-intro", "1"); } catch (e) {}
+    ["click", "keydown", "wheel", "touchstart"].forEach(ev => removeEventListener(ev, finish));
+  };
+  // Plays on the first visit and on every refresh; skipped only when you come back from another page of the site.
+  let seen = false;
+  try { seen = sessionStorage.getItem("gap-intro") === "1"; } catch (e) {}
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (nav && nav.type === "reload") seen = false;
+  window.scrollTo(0, 0);
+  if (seen) { intro.classList.add("done"); root.classList.remove("intro-lock"); return; }
+  const svg = window.GAP_LOGO.replace('class="gap-logo"', 'class="gap-logo intro-logo"').replace(/<path /g, '<path pathLength="1" ');
+  intro.insertAdjacentHTML("afterbegin", svg);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(finish, reduce ? 700 : 3300);
+  ["click", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, finish, { passive: true }));
+});
+</script>
+</body>
+</html>

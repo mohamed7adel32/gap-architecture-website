@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختيار الخط | GAP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600&family=Rubik:wght@300;400&family=Kufam:wght@400;500;600&family=Almarai:wght@300;400&family=Noto+Kufi+Arabic:wght@200;300;400&family=Noto+Sans+Arabic:wght@300;400&family=Manrope:wght@300;400&display=swap">
+<style>
+/* A one-off comparison sheet: each option shows the same words on black, in both languages. */
+body{margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-left,0px)) 80px max(20px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+header p{color:rgba(255,255,255,.6);margin:8px 0 0}
+.opt{border:1px solid rgba(255,255,255,.18);padding:36px 32px;display:grid;gap:26px}
+.label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:14px}
+.label b{color:#fff;font-size:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media (max-width:800px){.pair{grid-template-columns:1fr}}
+.pair>div{display:grid;gap:12px;align-content:start;min-width:0}
+.tag{font-size:12px;opacity:.6}
+.en .tag{letter-spacing:.18em}
+h2{margin:0;font-size:clamp(44px,6.5vw,84px);line-height:1.05;font-weight:400}
+.en h2{text-transform:uppercase;line-height:.95}
+.sub{font-size:16px;opacity:.85}
+p.body{margin:0;font-size:16px;line-height:1.8;color:rgba(255,255,255,.75);max-width:52ch}
+.btn{justify-self:start;border:1px solid #fff;padding:12px 22px;border-radius:999px;font-size:14px}
+.en{direction:ltr;text-align:left}
+/* Option 1 */
+.o1 .ar h2,.o1 .ar .tag{font-family:"Reem Kufi"} .o1 .ar{font-family:"Rubik"}
+.o1 .en h2{font-family:"Reem Kufi";font-weight:500} .o1 .en{font-family:"Rubik"}
+/* Option 2 */
+.o2 .ar h2{font-family:"Kufam";font-weight:500} .o2 .ar{font-family:"Almarai"}
+.o2 .en h2{font-family:"Kufam";font-weight:500} .o2 .en{font-family:"Almarai"}
+/* Option 3 */
+.o3 .ar h2{font-family:"Noto Kufi Arabic";font-weight:200} .o3 .ar{font-family:"Noto Sans Arabic";font-weight:300}
+.o3 .en h2{font-family:"Manrope";font-weight:300;letter-spacing:-.02em} .o3 .en{font-family:"Manrope";font-weight:300}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1 style="margin:0;font-size:28px">اختار الخط</h1><p>نفس الكلام بالتلات اختيارات، أبيض على أسود زي الموقع.</p></header>
+
+  <section class="opt o1">
+    <div class="label"><b>1 · هندسي</b><span>Reem Kufi + Rubik — حروف هندسية زي شكل اللوجو</span></div>
+    <div class="pair">
+      <div class="ar"><span class="tag">03 / السفرة</span><h2>السفرة</h2><span class="sub">ترابيزة طويلة، وسهرة أطول.</span><p class="body">فريق واحد من أول معاينة لحد المفتاح: التصميم، والتشطيب، ومهندس في الموقع بيراجع كل مرحلة.</p><span class="btn">احجز استشارة مجانية</span></div>
+      <div class="en"><span class="tag">03 / DINING</span><h2>The dining room</h2><span class="sub">Made for long tables, longer evenings.</span><p class="body">One team from the first site visit to the keys: the design, the finishing, and an engineer on site checking every stage.</p><span class="btn">Book a free consultation</span></div>
+    </div>
+  </section>
+
+  <section class="opt o2">
+    <div class="label"><b>2 · عريض ومعماري</b><span>Kufam + Almarai — حروف عريضة وتقيلة شوية</span></div>
+    <div class="pair">
+      <div class="ar"><span class="tag">03 / السفرة</span><h2>السفرة</h2><span class="sub">ترابيزة طويلة، وسهرة أطول.</span><p class="body">فريق واحد من أول معاينة لحد المفتاح: التصميم، والتشطيب، ومهندس في الموقع بيراجع كل مرحلة.</p><span class="btn">احجز استشارة مجانية</span></div>
+      <div class="en"><span class="tag">03 / DINING</span><h2>The dining room</h2><span class="sub">Made for long tables, longer evenings.</span><p class="body">One team from the first site visit to the keys: the design, the finishing, and an engineer on site checking every stage.</p><span class="btn">Book a free consultation</span></div>
+    </div>
+  </section>
+
+  <section class="opt o3">
+    <div class="label"><b>3 · رفيع وهادي</b><span>Noto Kufi Arabic + Manrope — خفيف ونضيف جدًا</span></div>
+    <div class="pair">
+      <div class="ar"><span class="tag">03 / السفرة</span><h2>السفرة</h2><span class="sub">ترابيزة طويلة، وسهرة أطول.</span><p class="body">فريق واحد من أول معاينة لحد المفتاح: التصميم، والتشطيب، ومهندس في الموقع بيراجع كل مرحلة.</p><span class="btn">احجز استشارة مجانية</span></div>
+      <div class="en"><span class="tag">03 / DINING</span><h2>The dining room</h2><span class="sub">Made for long tables, longer evenings.</span><p class="body">One team from the first site visit to the keys: the design, the finishing, and an engineer on site checking every stage.</p><span class="btn">Book a free consultation</span></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
